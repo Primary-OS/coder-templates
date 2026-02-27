@@ -17,16 +17,19 @@ until docker info > /dev/null 2>&1; do
   sleep 1
 done
 
-# Find the Lovelace repo
-REPO_DIR="$HOME/Lovelace"
+# Clone the Lovelace repo if not already present
+# This runs as a coder_script (parallel to startup_script), so we clone here
+# rather than relying on the agent startup_script which may not have finished.
+REPO_DIR="$HOME/repos/Lovelace"
+mkdir -p "$HOME/repos"
 if [ ! -d "$REPO_DIR" ]; then
-  REPO_DIR="$HOME/repos/Lovelace"
+  echo "Cloning Lovelace repo..."
+  git clone https://github.com/Primary-OS/Lovelace.git "$REPO_DIR"
 fi
 
-if [ ! -d "$REPO_DIR" ]; then
-  echo "Lovelace repo not found, skipping cloud setup"
-  echo "Clone the repo first, then run: cd ~/Lovelace && bash scripts/cloud-setup.sh"
-  exit 0
+# Symlink for convenience
+if [ ! -e "$HOME/Lovelace" ]; then
+  ln -s "$REPO_DIR" "$HOME/Lovelace"
 fi
 
 cd "$REPO_DIR"

@@ -278,12 +278,12 @@ resource "coder_script" "init_lovelace" {
 
 # --- Apps ---
 
-resource "coder_app" "claude" {
-  agent_id     = coder_agent.main.id
-  slug         = "claude"
-  display_name = "Claude Code"
-  icon         = "https://cdn.simpleicons.org/anthropic"
-  command      = "claude"
+module "claude-code" {
+  source                       = "registry.coder.com/coder/claude-code/coder"
+  version                      = "4.7.5"
+  agent_id                     = coder_agent.main.id
+  folder                       = "/home/coder/Lovelace"
+  dangerously_skip_permissions = true
 }
 
 # --- Image ---
